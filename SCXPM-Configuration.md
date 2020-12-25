@@ -57,7 +57,7 @@ You must ripent the map and add a special entity to give the XP back to the play
 "classname" "scxpm_give_xp"
 ```
 
-Replace <TARGET> with either **!all** for all players or **!activator** for only the one who activates the entity. If needed, you can also specify a **targetname**, and all players who match said targetname will retrieve the XP.
+Replace \<TARGET\> with either **!all** for all players or **!activator** for only the one who activates the entity. If needed, you can also specify a **targetname**, and all players who match said targetname will retrieve the XP.
 
 A spawnflags of **0** makes the entity reusable. If you want the XP to be given only once, set spawnflags to **1**.
 
