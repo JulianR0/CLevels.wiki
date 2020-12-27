@@ -17,7 +17,17 @@ Now, add the following entries to your **default_plugins.txt**:
 	}
 ```
 
-Reload your server plugins with **as_reloadplugins** then changemap. SCXPM should now be running.
+The next step is to create the folders that will be used by SCXPM to store and save players data. Go to **svencoop/scripts/plugins/store** and make a new folder named **scxpm**.
+
+Get inside this new directory and create these additional folders:
+
+* **data** ~ Most basic data is stored here. **This folder is critical:** SCXPM will shut down the server if it cannot write data in this directory.
+* **logs** ~ All events that occur within SCXPM, such as level ups, admin commands, and achievements will be logged here.
+* **achievement** ~ Players unlocked achievements are saved here.
+* **permaincrease** ~ XP Modifiers will go here.
+* **event** ~ Used by SCXPM for external plugins, allows other scripts to give XP to players.
+
+All done! If the server is already running, reload your server plugins with **as_reloadplugins** then changemap. SCXPM should now be running.
 
 If SCXPM is not running:
 
