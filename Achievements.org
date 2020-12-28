@@ -1,0 +1,80 @@
+An unmodified copy of this SCXPM contains 40 default achievements.
+
+All achievements have an #ID assigned to it, which you can use to manually unlock (or lock) them.
+
+|Achievement Name|#ID|
+|----------------+---|
+|It would be a shame|0|
+|Who needs assistance?|1|
+|Bronce Chumtoad|2|
+|Silver Chumtoad|3|
+|Gold Chumtoad|4|
+|A secretless chumtoad|5|
+|Over MY dead body!|6|
+|Over YOUR dead body!|7|
+|Climbing all day|8|
+|Just another worker|9|
+|HD Graphics with 3D Support|10|
+|Svenmessa|11|
+|Electrician from Hell|12|
+|Gonome Degree|13|
+|NeoDifference|14|
+|No more fighting|15|
+|Express Squadron|16|
+|No Lifer? Lies!|17|
+|Routine tasks|18|
+|Apache? Where?|19|
+|S.A.C. Elite|20|
+|Cheating Death|21|
+|I can help, too!|22|
+|IMMORTAL|23|
+|2.5D Platformer|24|
+|My horse is amazing|25|
+|Decollapse|26|
+|Wasting time|27|
+|Upside down|28|
+|Unbeatable Defense|29|
+|A survivor from beyond|30|
+|Neutral Labyrinth|31|
+|Not so tedious, okay?|32|
+|quadrazid|33|
+|Forced to Discriminate|34|
+|Movie Ticket|35|
+|Suicide Squad|36|
+|Complete Infiltration|37|
+|Pure Atheism|38|
+|Return to sender|39|
+
+** Adding new achievements
+
+So you want to spice up your server and create new and cool achievements? Here you will find all the information you need to create your very own custom achievement.
+
+Before we begin, you need the following:
+
+- Intermediate scripting skills.
+- Knowledge of ripent tools.
+- A bit of pacience.
+
+It is not difficult to add new achievements once you get the gist of it, however getting there might be a little troublesome. Get some coffee if you need, as it may take two or more attempts to get it working.
+
+The achievement system is a mess (to me, at least). I've once considered reworking it and let achievements be defined on an external file, but then I realized that was going to make things WAY worse so instead I left things as-is.
+
+Okay, enough self-bashing. Let's begin!
+
+*Step 1:* The basics
+
+Open *SCXPM.as* with your favorite text editor and locate the *szAchievementNames* array. This array contains the names of all the achievements. Go to the end of the array and add a new entry to it, let's name it "My awesome achievement".
+
+[[https://cdn.discordapp.com/attachments/580946000554885120/792956441660096542/acc1_crop.png]]
+
+Now we need to add an objective to this new achievement. So we go to the *GetAchievementMission()* function, where now you will see a switch that handles all achievement's objectives. Once again we go the end of the switch, and we add a new case just above the default case. In there we just write our awesome objetive the players will need to do to unlock the achievement.
+
+[[https://cdn.discordapp.com/attachments/580946000554885120/792956444844359680/acc2_crop.png]]
+
+It is recommended that you add a comment containing the new achievement name as shown on the image above. That way you can keep track of achievement IDs. And don't forget the *break* statement! You are inside of a switch, you wouldn't want the wrong string getting displayed, do you?
+
+*That's it!*
+
+You've just created a new achievement! Hunters will now go mad at the sight of a new achievement to complete.
+
+(stub) This page is incomplete.
