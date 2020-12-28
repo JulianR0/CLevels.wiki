@@ -67,7 +67,7 @@ Open *SCXPM.as* with your favorite text editor and locate the *szAchievementName
 
 [[https://cdn.discordapp.com/attachments/580946000554885120/792956441660096542/acc1_crop.png]]
 
-Now we need to add an objective to this new achievement. So we go to the *GetAchievementMission()* function, where now you will see a switch that handles all achievement's objectives. Once again we go the end of the switch, and we add a new case just above the default case. In there we just write our awesome objetive the players will need to do to unlock the achievement.
+Now we need to add an objective to this new achievement. So we go to the *GetAchievementMission()* function, where now you will see a switch that handles all achievement's objectives. Once again we go the end of the switch, and we add a new case just above the default case. In there we just write our awesome objective the players will need to do to unlock the achievement.
 
 [[https://cdn.discordapp.com/attachments/580946000554885120/792956444844359680/acc2_crop.png]]
 
@@ -77,4 +77,24 @@ It is recommended that you add a comment containing the new achievement name as 
 
 You've just created a new achievement! Hunters will now go mad at the sight of a new achievement to complete.
 
-(stub) This page is incomplete.
+*Step 2:* Unlock method
+
+What we have just done is the bare minimum of an achievement. Currently, the only way for players to get it is for an admin to manually unlock it. Ideally, you will want achievements to be unlockable on their own.
+
+Let's go back to our achievement's objective and rewrite the text so players can have a clearer indication of what to do. Let's take our good old *svencoop1* map for this. Write that players need to open the very first door of the map.
+
+>img3
+
+So, using our new example, we need to trigger the achievement when the very first door is opened. To do this, we need to locate the *targetname* of the door entity.
+
+Since this is a very simple example, we can directly get the door's targetname with either the *thatinfo* or *ent_name_ahead* cheat command. Doing so will reveal that our targetname is *firstdoor1*. Save that name, as we will use it later on.
+
+It's time to open the *SCXPM_AHandler.as* file. And behold, it's a mess!
+
+The flow for a new achivement is to add the map in the *MapActivate* function and then add a *Scheduler* that will "Think" to check for achievement completition. Let's go step by step.
+
+Find the *MapActivate* function. You will see a hardcoded list of "if - else if" for all different maps. Go to the end of list and add a new else if condition with our new svencoop1 achievement.
+
+>img4
+
+(stub) Incomplete
