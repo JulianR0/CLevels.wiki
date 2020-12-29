@@ -4,7 +4,7 @@ SCXPM needs write access to the **svencoop/scripts/plugins/store** folder for an
 
 ## Server suddenly crashes even with write permissions granted
 
-If write access is granted and a **PATH_MAIN_DATA is NULL!** server crash still occur, this means that SCXPM maxed out storage capacity. AngelScript has a limitation that restricts how big the storage folder can get. Once this limit is reached, SCXPM can no longer write data and it will shutdown the server, even when write permissions are granted by the operating system. Luckily, said limit can be increased with the **as_file_size_quota** CVar. The default limit is 32, which should be more than enough for most cases. However, if needed, you can increase the CVar on your server.cfg until SCXPM stops complaining about it.
+If write access is granted and a **PATH_MAIN_DATA is NULL!** server crash still occur, this means that SCXPM has maxed out storage capacity. AngelScript has a limitation that restricts how big the storage folder can get. Once this limit is reached, SCXPM can no longer write data and it will shutdown the server, even when write permissions are granted by the operating system. Luckily, said limit can be increased with the **as_file_size_quota** CVar. The default limit is 32, which should be more than enough for most cases. However, if needed, you can increase the CVar on your server.cfg until SCXPM stops complaining about it.
 
 ## 0 XP left for next level
 
