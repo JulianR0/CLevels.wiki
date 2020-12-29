@@ -1,4 +1,4 @@
-To install the SCXPM plugin on your server, first download a clone of this repository clicking HERE.
+To install the SCXPM plugin on your server, first download a clone of this repository clicking [HERE](https://github.com/JulianR0/CLevels/archive/v3.zip).
 
 Copy the files **SCXPM.as** and **SCXPM_AHandler.as** from the **src** folder to **svencoop/scripts/plugins**.
 
@@ -61,5 +61,5 @@ At the end of the file. Once done, changemap.
 
 **Remember to update hamsandwich's offsets on each SC update!** That means that on SC 5.24 the file **\*MUST\*** be updated or except huge misbehaviour or frequent server crashes.
 
-If SCXPM is already installed, and a SC update has just been released, download the updated ham offsets from HERE.
+If SCXPM is already installed, and a SC update has just been released, download the updated ham offsets from [HERE](https://github.com/JulianR0/CLevels/raw/v3/cfg/hamdata.ini).
 
