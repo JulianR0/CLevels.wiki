@@ -39,7 +39,7 @@ If SCXPM is not running:
 
 The helper plugin fixes minor exploits to prevent players from gaining absurd amounts of XP and it's completely optional. SCXPM functionality will not be affected if you choose to not run this plugin.
 
-The helper plugin requires AMX Mod X 1.9.0. Compatibility with AMXX 1.8.2 is untested, use at own risk!
+The helper plugin was built on AMX Mod X 1.9.0. It should work with AMXX 1.8.2, however this is untested, use at own risk!
 
 On a first, fresh install of SCXPM, copy the **hamdata.ini** file from the **cfg** folder to **addons/amxmodx/configs**. Overwrite the existing hamdata.
 
