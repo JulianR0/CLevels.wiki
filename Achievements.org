@@ -133,7 +133,7 @@ If that's the case then "Why 41? Shouldn't be 40?". Achievement IDs start at zer
 
 If SCXPM where to asume that "this" zero is an achievement that needs to be unlocked, the very first achievement will always be triggered, as that one has an ID of 0. That's why it's 41. When passing the unlock keyvalue, *all IDs must be offset by 1.* You want to unlock achievement #40? You pass 41. You want to unlock achievement #0? You pass 1. You want to unlock achievement 27? You pass 28. You get the idea.
 
-Blergh. Explanations aside, if you managed to get it working then congratulations! Players will now automatically unlock the achievement when they open that shiny starting door.
+Blergh. Explanations aside, if you managed to get it working then: *Congratulations!* Players will now automatically unlock the achievement when they open that shiny starting door.
 
 *** *Step 3:* Adding rewards
 
@@ -141,4 +141,18 @@ If the achievement is an easy one then adding a reward might be pointless. If yo
 
 But... if the achievement is a hard one then you will surely want to add a nice reward to all worthy players that manage to complete it.
 
-(stub) Incomplete
+Lucky you, adding rewards to an achievement is very easy! Let's go back to our *SCXPM.as* file and locate the *GiveAchievementReward()* function. You will see a switch handling all achievement rewards. Just like before, make a new *case* at the end of the switch and in there: Be creative! You can be a simple man and give a simple amount of XP, give medals, or show an invite link to your super duper secret discord server for the "uber-l33t" players.
+
+[[https://cdn.discordapp.com/attachments/580946000554885120/793535602494144552/acc6_crop.png]]
+
+The "engage mode" conditional is there to allow players to make use of the time based event that doubles achievement rewards.
+
+As you can see, this example is really simple. Inside the new case statement, we just *display a message* to the player, then *give the XP reward*. (And don't forget the *break* statement!).
+
+*Done!* Your new awesome achievement now has a reward, players will be in for a surprise.
+
+*** From here...?
+
+The three steps described above showcased how to make a simple achievement, where to go from there is up to you. You can add additional objectives to an achievement, such as clearing it without deaths. If you can script it, then you can make it an objective. Edit the achievement handler and update/create your new think function to reflect any new conditions you will want to make. Just don't forget to update GetAchievementMission() as well, players need to know what to do to get that achievement!
+
+It's going to be a rough road up ahead, specially since I suck at explaining, at coding, and my english sucks. But I believe you can do it.
