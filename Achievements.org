@@ -61,7 +61,7 @@ The achievement system is a mess (to me, at least). I've once considered reworki
 
 Okay, enough self-bashing. Let's begin!
 
-*Step 1:* The basics
+*** *Step 1:* The basics
 
 Open *SCXPM.as* with your favorite text editor and locate the *szAchievementNames* array. This array contains the names of all the achievements. Go to the end of the array and add a new entry to it, let's name it "My awesome achievement".
 
@@ -77,13 +77,13 @@ It is recommended that you add a comment containing the new achievement name as 
 
 You've just created a new achievement! Hunters will now go mad at the sight of a new achievement to complete.
 
-*Step 2:* Unlock method
+*** *Step 2:* Unlock method
 
 What we have just done is the bare minimum of an achievement. Currently, the only way for players to get it is for an admin to manually unlock it. Ideally, you will want achievements to be unlockable on their own.
 
 Let's go back to our achievement's objective and rewrite the text so players can have a clearer indication of what to do. Let's take our good old *svencoop1* map for this. Write that players need to open the very first door of the map.
 
->img3
+[[https://cdn.discordapp.com/attachments/580946000554885120/793355990488580136/acc3_crop.png]]
 
 So, using our new example, we need to trigger the achievement when the very first door is opened. To do this, we need to locate the *targetname* of the door entity.
 
@@ -91,10 +91,54 @@ Since this is a very simple example, we can directly get the door's targetname w
 
 It's time to open the *SCXPM_AHandler.as* file. And behold, it's a mess!
 
-The flow for a new achivement is to add the map in the *MapActivate* function and then add a *Scheduler* that will "Think" to check for achievement completition. Let's go step by step.
+The flow for a new achivement is to add the map in the *MapActivate()* function, then *add some extra entities to the map* and finally a *Scheduler* that will "Think" to check for achievement completition. Let's go step by step.
 
-Find the *MapActivate* function. You will see a hardcoded list of "if - else if" for all different maps. Go to the end of list and add a new else if condition with our new svencoop1 achievement.
+Find the *MapActivate()* function. You will see a long hardcoded list of "if - else if" for all different maps. Go to the end of the list and add a new "else if" condition for our new svencoop1 achievement.
 
->img4
+[[https://cdn.discordapp.com/attachments/580946000554885120/793355992980127754/acc4_crop.png]]
+
+Allow me to explain that mess you see on the above screenshot.
+
+We first create an *info_target* which will act as a "relay". If this entity is deleted, the game will no longer check the achievement. For consistency with the already existant achievements, the targetname of *sys_adata* is kept.
+
+Next we create a *trigger_changevalue*, this will set a "flag" to the relay entity *($i_test)*. If you pay close attention to the changevalue's targetname, it matches the door's name -the one we need to open-. When the door is opened, the changevalue will trigger as well, since the targetnames are identical.
+
+Lastly, the *scheduler* that will "think" for achievement completition. On this think, it will scan the relay entity *(the info_target)* and see if the flag is set *(check if $i_test equals 1)*. The scheduler must repeat, otherwise the achievement will never be checked, and thus, players unable to unlock it.
+
+It's a headache to understand it at first, so don't worry if you cannot get it working the first time and let me apologize for poor explanation.
+
+Well, okay. We added our stuff to the MapActivate() function. When the map starts, the achievement handler will run the think function that we wrote on the scheduler. All that is left now is to *define the function*.
+
+At the very end of the file (and just above the stock function) we create a new void function that will check if the achievement has been completed, and give it to players if it did. The function must *check the relay entity and see if the flag has been set*. If so, *iterate through all players* and *set the unlock keyvalue*. Delete the relay entity afterwards.
+
+Whoa whoa whoa... made you a little dizzy there, no? Don't worry, I'll put a screenshot for you and (try to) explain bit by bit the code you should use.
+
+[[https://cdn.discordapp.com/attachments/580946000554885120/793355995627257866/acc5_crop.png]]
+
+I suck at coding.
+
+Ahem. The first part is *a check to ensure we are still on the same map*. While all schedulers are removed on mapchange, there is a very small window of time where it could be possible for the think function to "run" before it is removed. This is because the schedulers are removed on MapActivate() and *NOT* on MapInit() (There's no MapInit() in the script!). The chance of this happening is low, but I'd rather be cautious. So anyway, if the map does not match, the function is not run. Hence the *return* statement.
+
+The next part is *locating the info_target entity*, and this is done by targetname. If the entity is not found (entity search returns NULL), the function returns.
+
+Afterwards, we get *the entity's custom keyvalues*. We use this to extract the value of *$i_test*, and *check if this value equals 1*.
+
+Inside of the "if" statement, we *iterate through all players*. An additional check is done to make sure *players are valid and connected*.
+
+Finally, we get the *player's custom keyvalues* and set *the unlock keyvalue ($i_a_unlock)* on them. After the "for" loop is done, *the relay entity is deleted*.
+
+You are probably asking now: "What the heck is the unlock keyvalue?". You see, since the achievement handler is a separate plugin, it cannot communicate with SCXPM. So we pass a keyvalue to the player, which SCXPM will use to check if an achievement needs to be unlocked.
+
+If that's the case then "Why 41? Shouldn't be 40?". Achievement IDs start at zero: Your new achievement has an ID of 40. However, when SCXPM scans the players keyvalue, it will ignore it if the value equals to zero. Custom keyvalues are initialized with an empty value. In this case, zero.
+
+If SCXPM where to asume that "this" zero is an achievement that needs to be unlocked, the very first achievement will always be triggered, as that one has an ID of 0. That's why it's 41. When passing the unlock keyvalue, *all IDs must be offset by 1.* You want to unlock achievement #40? You pass 41. You want to unlock achievement #0? You pass 1. You want to unlock achievement 27? You pass 28. You get the idea.
+
+Blergh. Explanations aside, if you managed to get it working then congratulations! Players will now automatically unlock the achievement when they open that shiny starting door.
+
+*** *Step 3:* Adding rewards
+
+If the achievement is an easy one then adding a reward might be pointless. If you don't want to add a reward to your newly created achievement, then you do not need to do this step.
+
+But... if the achievement is a hard one then you will surely want to add a nice reward to all worthy players that manage to complete it.
 
 (stub) Incomplete
