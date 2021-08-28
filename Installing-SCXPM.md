@@ -21,7 +21,7 @@ The next step is to create the folders that will be used by SCXPM to store and s
 
 Get inside this new directory and create these additional folders:
 
-* **data** ~ Most basic data is stored here. **This folder is critical:** SCXPM will shut down the server if it cannot write data in this directory.
+* **data** ~ Most basic data is stored here.
 * **logs** ~ All events that occur within SCXPM, such as level ups, admin commands, and achievements will be logged here.
 * **achievement** ~ Players unlocked achievements are saved here.
 * **permaincrease** ~ XP Modifiers will go here.
