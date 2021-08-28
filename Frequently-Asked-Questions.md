@@ -4,7 +4,7 @@ It could be possible that SCXPM has maxed out storage capacity. AngelScript has 
 
 ## 0 XP left for next level
 
-This is a rounding error. If you are tempted to change [line 2329](https://github.com/JulianR0/CLevels/blob/034acbcbd513908fff6b85932ff89d9ee2ad2a21/src/SCXPM.as#L2329) from a **>** to a **>=**, then all you'll get will be a flood of *"You reached level X!"* every 0.5 seconds, as it will not properly calculate the next level. Just ignore it, you will level up as soon as you gain a little more XP.
+This is a rounding error. If you are tempted to change [line 2346](https://github.com/JulianR0/CLevels/blob/v3/src/SCXPM.as#L2346) from a **>** to a **>=**, then all you'll get will be a flood of *"You reached level X!"* every 0.5 seconds, as it will not properly calculate the next level. Just ignore it, you will level up as soon as you gain a little more XP.
 
 ## Skills are way too weak!
 
