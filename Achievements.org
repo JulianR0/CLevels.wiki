@@ -1,4 +1,4 @@
-An unmodified copy of this SCXPM contains 40 default achievements.
+An unmodified copy of this SCXPM contains 55 default achievements.
 
 All achievements have an #ID assigned to it, which you can use to manually unlock (or lock) them.
 
@@ -44,6 +44,21 @@ All achievements have an #ID assigned to it, which you can use to manually unloc
 |Complete Infiltration|37|
 |Pure Atheism|38|
 |Return to sender|39|
+|Your face doesn't scare me|40|
+|5 minutes equals 5|41|
+|Never? Forever|42|
+|Nagoya|43|
+|Face vs Face|44|
+|Perfect Protection|45|
+|Expert Gausser|46|
+|Zero times Zero|47|
+|Like clockwork|48|
+|Yoshi's Island|49|
+|Point of View|50|
+|That's the question|51|
+|TAS-like|52|
+|Unbalanced|53|
+|Last Normalcy|54|
 
 ** Adding new achievements
 
@@ -97,6 +112,9 @@ Find the *MapActivate()* function. You will see a long hardcoded list of "if - e
 
 [[https://cdn.discordapp.com/attachments/580946000554885120/793355992980127754/acc4_crop.png]]
 
+*(NOTE: Outdated screenshot, replace g_SCTimer_1 with g_SCTimer)*
+
+
 Allow me to explain that mess you see on the above screenshot.
 
 We first create an *info_target* which will act as a "relay". If this entity is deleted, the game will no longer check the achievement. For consistency with the already existant achievements, the targetname of *sys_adata* is kept.
@@ -113,7 +131,7 @@ At the very end of the file (and just above the stock function) we create a new 
 
 Whoa whoa whoa... made you a little dizzy there, no? Don't worry, I'll put a screenshot for you and (try to) explain bit by bit the code you should use.
 
-[[https://cdn.discordapp.com/attachments/580946000554885120/793355995627257866/acc5_crop.png]]
+[[https://cdn.discordapp.com/attachments/580946000554885120/996104371345555638/acc4_crop_v2.png]]
 
 I suck at coding.
 
