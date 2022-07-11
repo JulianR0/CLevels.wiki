@@ -63,3 +63,21 @@ The number is how they are shown on the menu, 01 is the first handicap, 02 is th
 |Health Crisis|15|
 
 A forced handicap, of course, cannot be disabled by the player. Since this is a *forced* handicap, this means that it will have its effect even if the map disables handicaps. You will want to surprise players with this.
+
+** Can maps or other plugins communicate with SCXPM?
+
+Yes. In the same way forced handicaps are used, use trigger_changevalue and set =ext_*= keyvalues on the player. These keyvalues are:
+
+=$i_ext_xp= Use this to give XP to a player.
+
+=$i_ext_medals= Ditto for medals.
+
+=$i_ext_expamp= XP Multiplier level. 1 is 2x XP, 2 is 3x XP, etc.
+
+=$i_ext_amptime= Multiplier time. Defaults to 60 if unspecified.
+
+=$s_ext_permaincrease= XP Modifier name that will be shown in the menu.
+
+=$s_ext_permastring= XP Modifier description when inspected. Use =!n= to go to the next line.
+
+=$i_ext_permavalue= +X% XP Gain. X is the value of this keyvalue. 0 will transform this XP Modifier into an honorific mention.
