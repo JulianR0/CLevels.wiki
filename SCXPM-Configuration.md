@@ -6,7 +6,7 @@ The file itself contains a very brief explanation on how to configure maps. For 
 
 All lines that start with `;` are considered a comment and will be ignored by the plugin. If the file gets too long you may use this to add small notes or markers to organize map settings.
 
-Empty lines are also ignored, so you can leave one or more blank lines to separate maps.
+Empty lines are also ignored, so you can leave one or more blank lines to act as a separator.
 
 
 ***
@@ -25,7 +25,7 @@ The plugin will run with no modifications. If a map is not located on the settin
 
 ## DISABLED
 
-The plugin will temporarily shut itself off on this map. No HUD, no skills, no XP, or other functionality will be enabled.
+The plugin will temporarily shut itself off on this map. No HUD, no skills, no XP, or other functionality will be enabled. The spectate command, however, will still be available. If you don't want this, add NO_SPECTATE as well.
 
 ## NO_EVENT
 
@@ -33,15 +33,15 @@ An unmodified copy of this plugin has three time based events: Happy Hours, Runa
 
 ## NO_ACHIEVEMENTS
 
-No achievements can be unlocked on this map. The Achievement Handler will still run (if it is), but it will have no effect on the main plugin.
+No achievements can be unlocked on this map. The Achievement Handler will still run (if it is), but it will have no effect on the main plugin. This has no effect if achievements are globally disabled.
 
 ## SINGLE_ACHIEVEMENT
 
-Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID specified above.
+Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID specified above. This has no effect if achievements are globally disabled.
 
 ## NO_SKILLS
 
-Disables all basic and special skills on this map. This means that players will have no regenerations, no anti-gravity, or any other skill that exists in the plugin. Useful if you don't want SCXPM to break maps yet still allow players to level up or unlock achievements.
+Disables all basic and special skills on this map. This means that players will have no regenerations, no anti-gravity, or any other skill that exists in the plugin. This also disables handicaps. Useful if you don't want SCXPM to break maps yet still allow players to level up or unlock achievements.
 
 ## DELAYED_XP
 
@@ -65,6 +65,8 @@ A spawnflags of **0** makes the entity reusable. If you want the XP to be given 
 
 SCXPM has an integrated spectator mode. By using the `/spectate` chat command while dead, players can enter and leave observer mode at will. Depending on how the server is configured, or how the map has been built, this might break some maps. Adding this setting will disallow players from entering/leaving observer mode using the chat command. You might want to experiment with this.
 
+Keep in mind that server administrators can still use the `/spectate` command regardless if this setting is used or not.
+
 ## ALLOW_HANDICAPS
 
 By default, handicaps cannot be activated if NO_SKILLS is used. Adding this setting makes an exception to this rule and allows players to activate handicaps, even if the skills has been disabled.
@@ -72,3 +74,31 @@ By default, handicaps cannot be activated if NO_SKILLS is used. Adding this sett
 ## ALLOW_PVP_SCORE
 
 Due to the friendly fire handicap, players do not earn score when they kill another player. If the map however IS a PvP-based map you will want to use this setting to allow score to be given on player kills. I do not know why would you want SCXPM to be enabled on a PvP map (unless you are using NO_SKILLS), but you do you.
+
+## NO_ANTIGRAV
+
+The Anti-Gravity Device skill might cause unwanted skips or downright map breakages. If you only want to disable the anti-gravity skill, use this setting to prevent players from jumping too high and do... questionable stuff.
+
+## ENABLE_FF
+
+This enables friendly fire for all players on the map, even if they don't have said handicap active. I hope you only use this on PvP maps.
+
+**HANDLE WITH CARE!** Friendly fire is known to promote griefing! Server admins can set the `mp_friendlyfire` CVar to `-1` to forcefully disable friendly fire if it becomes too problematic.
+
+## NO_HANDICAPS
+
+The opposite of ALLOW_HANDICAPS. This disables handicaps if skills are ENABLED.
+
+## HIDE_HUD
+
+The map will start with the SCXPM hud disabled. The map (or a script) must create a `scxpm_hide_hud` entity to enable it again. As a mapper or server operator, you can do this via `trigger_createentity`.
+
+Example entity:
+```
+"origin" "0 0 0"
+"targetname" "toggle_hud"
+"m_iszCrtEntChildClass" "scxpm_hide_hud"
+"classname" "trigger_createentity"
+```
+
+Then trigger `toggle_hud` whenever needed to enable/disable SCXPM hud. Alternatively, if you have cheat access, the `create scxpm_hide_hud` cheat command will do enough.
