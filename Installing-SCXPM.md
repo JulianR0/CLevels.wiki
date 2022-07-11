@@ -25,7 +25,6 @@ Get inside this new directory and create these additional folders:
 * **logs** ~ All events that occur within SCXPM, such as level ups, admin commands, and achievements will be logged here.
 * **achievement** ~ Players unlocked achievements are saved here.
 * **permaincrease** ~ XP Modifiers will go here.
-* **event** ~ Used by SCXPM for external plugins, allows other scripts to give XP to players.
 
 All done! If the server is already running, reload your server plugins with **as_reloadplugins** then changemap. SCXPM should now be running.
 
@@ -37,7 +36,9 @@ If SCXPM is not running:
 
 # Installing auxiliary SCXPM plugin
 
-The helper plugin fixes minor exploits to prevent players from gaining absurd amounts of XP and it's completely optional. SCXPM functionality will not be affected if you choose to not run this plugin.
+This is an *optional* plugin. SCXPM will not be affected in any way if you decide to not use this plugin.
+
+The auxiliary plugin removes some entities that could be XP-abused, while also removing score giving from wrench repairing (if medkit points are disabled as well). This is because there's a CVar for medkit points, but none for wrench points.
 
 The helper plugin was built on AMX Mod X 1.9.0. It should work with AMXX 1.8.2, however this is untested, use at own risk!
 
@@ -59,7 +60,7 @@ SCXPM_Helper.amxx
 
 At the end of the file. Once done, changemap.
 
-**Remember to update hamsandwich's offsets on each SC update!** That means that on SC 5.24 the file **\*MUST\*** be updated or except huge misbehaviour or frequent server crashes.
+**Remember to update hamsandwich's offsets on each SC update!** That means that on SC 5.26 the file **\*MUST\*** be updated or except huge misbehaviour or frequent server crashes.
 
 If SCXPM is already installed, and a SC update has just been released, download the updated ham offsets from [HERE](https://github.com/JulianR0/CLevels/raw/v3/cfg/hamdata.ini).
 
