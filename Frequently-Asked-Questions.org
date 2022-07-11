@@ -32,9 +32,9 @@ Absolutely, [[https://github.com/JulianR0/CLevels/wiki/Achievements#adding-new-a
 
 ** SCXPM degrades server perfomance
 
-The first reason for this is that the plugin has been horribly programmed. I took precautions and tried to optimize this as much in an attempt to make this a non-issue, but sometimes it is not enough. Guess the code it's still bad. The second reason is that this plugin saves A LOT more data than a vanilla SCXPM. You have to consider achievements, too. Too many data to be saved constantly on disk is eventually going to cause a drag on the server.
+The first reason for this is that the plugin has been horribly programmed. I took precautions and tried to optimize this as much as I could in an attempt to make this a non-issue, but sometimes it's not enough. Guess the code it's still bad. The second reason is that this plugin saves A LOT more data than a vanilla SCXPM. You have to consider achievements, too. Too many data to be saved constantly on disk is eventually going to cause a drag on the server.
 
-Maybe try to disable achievements? If they aren't your thing (or needed for your server) edit line 25 and set ACHIEVEMENTS_ENABLED to false, then turn off the achievement handler plugin. This will decrease the amount of work for both CPU and disk, hopefully fixing your issue. Maybe lower the frequency of saving? Bump up the SAVE_TIME number on line 24?
+Maybe try disabling achievements? If they aren't your thing (or needed for your server) edit line 25 and set ACHIEVEMENTS_ENABLED to false, then turn off the achievement handler plugin. This will decrease the amount of work for both CPU and disk, hopefully fixing your issue. Maybe lower the frequency of saving? Bump up the SAVE_TIME number on line 24?
 
 Or maybe you can help me create a more efficient save system because I can't fucking code.
 
