@@ -66,7 +66,7 @@ Params: **[Name] [Achievement ID] [Unlock] [Give Reward]**
 
 Locks or unlocks an achievement to a player.
 
-[https://github.com/JulianR0/CLevels/wiki/Achievements][See achievements page for the IDs.]]
+[See achievements page for the IDs.](https://github.com/JulianR0/CLevels/wiki/Achievements)
 
 Set unlock to `1` to unlock the achievement. `0` to lock it again.
 
