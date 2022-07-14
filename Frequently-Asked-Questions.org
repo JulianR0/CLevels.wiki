@@ -81,3 +81,65 @@ Yes. In the same way forced handicaps are used, use trigger_changevalue and set 
 =$s_ext_permastring= XP Modifier description when inspected. Use =!n= to go to the next line.
 
 =$i_ext_permavalue= +X% XP Gain. X is the value of this keyvalue. 0 will transform this XP Modifier into an honorific mention.
+
+** I see custom SCXPM entities, how do these work?
+
+There are 3 custom entities worth mentioning that you can add to your maps. These allow you to change most SCXPM settings on-the-fly.
+
+All entities requires a targetname to spawn. They will self-delete on their own if they have no name.
+
+*** scxpm_toggle_ff
+
+This is used to change Friendly Fire settings. Supports USE_TYPE.
+
+|spawnflags|#|
+|----------+-|
+|Only Once|1|
+|Warn Players|2|
+
+=trigger_after_on= Trigger an entity after Friendly Fire was enabled.
+
+=trigger_after_off= Trigger an entity after Friendly Fire was disabled.
+
+=trigger_after_use= Trigger an entity after this entity was used.
+
+*** scxpm_change_xpgain
+
+This is used to change the map's XP gain.
+
+|spawnflags|#|
+|----------+-|
+|Only Once|1|
+
+=new_xpgain= New XP gain to use. 0 to disable leveling.
+
+*** scxpm_change_skills
+
+This is used to change skills behaviour.
+
+|spawnflags|#|
+|----------+-|
+|Only Once|1|
+|Warn Players|2|
+
+=trigger_after_use= Trigger an entity after this entity was used.
+
+|skill_mode|#|
+|----------+-|
+|No Skills|1|
+|No Anti-Gravity|2|
+|ON/OFF Handicaps|4|
+
+Examples: 
+
+=0= will enable skills, anti-gravity and allow handicaps.
+
+=1= will disable skills and handicaps.
+
+=2= will enable skills, but disables anti-gravity.
+
+=4= will enable skills and anti-gravity, but disables handicaps.
+
+=5= will disable skills, but enables handicaps.
+
+=6= will enable skills, but disables anti-gravity and handicaps.
