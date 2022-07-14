@@ -102,3 +102,9 @@ Example entity:
 ```
 
 Then trigger `toggle_hud` whenever needed to enable/disable SCXPM hud. Alternatively, if you have cheat access, the `create scxpm_hide_hud` cheat command will do enough.
+
+## OVERPOWER
+
+Normal Sven Co-op's behaviour is to slowly fade excess health and armor back into their respective limits. For example, if you have 150 health, the game will slowly decay it into 100.
+
+Using this setting will allow the "Strength" and "Superior Armor" skills to increase the player's maximum health and armor. This means that your 150 health will stay at 150 instead of going down.
