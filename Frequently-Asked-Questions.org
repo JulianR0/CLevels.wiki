@@ -4,15 +4,13 @@ It could be possible that SCXPM has maxed out storage capacity. AngelScript has 
 
 ** 0 XP left for next level
 
-This is a rounding error. If you are tempted to change [[https://github.com/JulianR0/CLevels/blob/v3/src/SCXPM.as#L2605][line 2605]] from a *>* to a *>=*, then all you'll get will be a flood of /You reached level X!/ every 0.5 seconds, as it will not properly calculate the next level. Just ignore it, you will level up as soon as you gain a little more XP.
+This is a rounding error. If you are tempted to change [[https://github.com/JulianR0/CLevels/blob/v4/src/SCXPM.as#L2874][line 2874]] from a *>* to a *>=*, then all you'll get will be a flood of /You reached level X!/ every 0.5 seconds, as it will not properly calculate the next level. Just ignore it, you will level up as soon as you gain a little more XP.
 
 ** Skills are way too weak!
 
-If you are looking for a powerful 1,800 level SCXPM: Sorry, it's not here. If you really want players to be that overpowered then edit the code and buff up the skills yourself.
+If you are looking for a powerful 1,800 level SCXPM: *IT'S NOT HERE.* If you really want players to be that overpowered then edit the code and buff up the skills yourself.
 
-This SCXPM has been nerfed to prevent it from breaking every map out there, which is one of the reasons of why this plugin is so hated within the community. I believe that XP mod is "okay, if it's properly fine tuned". But this is just the rambling of an old man.
-
-Forgive my rant there.
+This SCXPM has been nerfed to prevent it from breaking every map out there, which is one of the reasons of why this plugin is so hated. Don't give the SC community more reasons to hate this plugin (and you) even more.
 
 ** How do I prevent XP whorers from abusing infinite health/respawning monsters?
 
@@ -29,14 +27,6 @@ All default achievements contain a "hidden" requirement that players must met to
 ** Can I create new achievements for my server?
 
 Absolutely, [[https://github.com/JulianR0/CLevels/wiki/Achievements#adding-new-achievements][see the achievements page]].
-
-** SCXPM degrades server perfomance
-
-The first reason for this is that the plugin has been horribly programmed. I took precautions and tried to optimize this as much as I could in an attempt to make this a non-issue, but sometimes it's not enough. Guess the code it's still bad. The second reason is that this plugin saves A LOT more data than a vanilla SCXPM. You have to consider achievements, too. Too many data to be saved constantly on disk is eventually going to cause a drag on the server.
-
-Maybe try disabling achievements? If they aren't your thing (or needed for your server) edit line 25 and set ACHIEVEMENTS_ENABLED to false, then turn off the achievement handler plugin. This will decrease the amount of work for both CPU and disk, hopefully fixing your issue. Maybe lower the frequency of saving? Bump up the SAVE_TIME number on line 24?
-
-Or maybe you can help me create a more efficient save system because I can't fucking code.
 
 ** Can I force handicaps on players?
 
@@ -84,24 +74,9 @@ Yes. In the same way forced handicaps are used, use trigger_changevalue and set 
 
 ** I see custom SCXPM entities, how do these work?
 
-There are 3 custom entities worth mentioning that you can add to your maps. These allow you to change most SCXPM settings on-the-fly.
+There are 2 custom entities worth mentioning that you can add to your maps. These allow you to change a few SCXPM settings on-the-fly.
 
 All entities requires a targetname to spawn. They will self-delete on their own if they have no name.
-
-*** scxpm_toggle_ff
-
-This is used to change Friendly Fire settings. Supports USE_TYPE.
-
-|spawnflags|#|
-|----------+-|
-|Only Once|1|
-|Warn Players|2|
-
-=trigger_after_on= Trigger an entity after Friendly Fire was enabled.
-
-=trigger_after_off= Trigger an entity after Friendly Fire was disabled.
-
-=trigger_after_use= Trigger an entity after this entity was used.
 
 *** scxpm_change_xpgain
 
