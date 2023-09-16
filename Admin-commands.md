@@ -74,9 +74,72 @@ If Give Reward is `1`, the achievement's reward will be given to the player (if 
 
 If both Unlock and Give Reward parameters are skipped, the achievement status will be shown instead. You can use this to see if the selected ID is correct, and if the player already has said achievement or not.
 
+## .xp_force_handicap
+Params: **[Name] [Handicap ID] [Silent]**
+
+Forces a handicap to a player.
+
+| Handicap ID  | Name |
+| ------------ | -----|
+| 1 | Medical Phobia  |
+| 2 | Obsolete Technology  |
+| 3 | Nitrogen Blood  |
+| 4 | Karmic Retribution  |
+| 5 | Realism  |
+| 6 | Big Explosion  |
+| 7 | Limited Equipment  |
+| 8 | Dead Weight  |
+| 9 | Lacking Help  |
+| 10 | Dirty Mag  |
+| 11 | Lost Bullets  |
+| 12 | Weak Restart  |
+| 13 | Dangerous Waters  |
+| 14 | Bleeding View  |
+| 15 | Health Crisis  |
+
+Use a Handicap ID to turn on a specific handicap to a player. A forced handicap cannot be turned off by the player once set. A value of `0` will disable all forced handicaps.
+
+A silent value of `1` will turn on the handicap silently, no admin messages will be publicly shown. Use `0` otherwise.
+
 ## .xp_set_xpgain
 Params: **[Value]**
 
 Changes the map's XP gain on the fly. Decimals accepted. `0` to disable XP gain.
+
+This command is only available for server owners (Gold admin icon).
+
+## .xp_toggle_skills
+No params.
+
+Enables or disables all basic and special SCXPM skills on the map.
+
+This command is only available for server owners (Gold admin icon).
+
+## .xp_toggle_overpower
+No params.
+
+Enables or disables overpowered skills on the map.
+
+Overpower allows **Strength** and **Superior Armor** skills to increase player's maximum health/armor.
+
+This command is only available for server owners (Gold admin icon).
+
+## .xp_toggle_save
+No params.
+
+Enables or disables player data saving on the map
+
+Players will still be able to load their levels, but whatever gain they get on the map won't be saved.
+
+This command is only available for server owners (Gold admin icon).
+
+## .xp_start_simulation
+Params: **[Level]**
+
+Enables simulation mode for the map.
+
+**WARNING:** Once enabled, cannot be turned off until map change.
+
+Simulation mode makes all players "pretend" they are `X` level. Where X is the level parameter. Simulated levels do not save and players will recover their original levels at map end.
 
 This command is only available for server owners (Gold admin icon).
