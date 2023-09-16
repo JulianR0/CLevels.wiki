@@ -12,12 +12,12 @@ Empty lines are also ignored, so you can leave one or more blank lines to act as
 ***
 The plugin parses lines in the following format:
 
-**[Map] [Settings] [XP Gain] (#ID of allowed achievement)**
+**[Map] [Settings] [XP Gain] (ConfigParam)**
 
 * **Map:** Mapname to apply settings to. Enter here the filename of the map, without the .BSP extension. Mapnames are **NOT** case sensitive.
 * **Settings:** How should the SCXPM behave on this map, see below for all options. You can stack multiple settings with the `|` symbol.
 * **XP Gain:** How easy or hard is to level up. Default is 1.00. A value of 0.00 fully disables XP gain on this map.
-* **#ID of allowed achievement**: If the map is running on **SINGLE_ACHIEVEMENT** setting, this will define the only achievement that can be done on this map. See achievements page.
+* **ConfigParam**: The configuration parameter is an extra setting that is used only on the **SINGLE_ACHIEVEMENT**, **LIMITED_RESPAWN**, or **SIMULATED_LEVEL** settings.
 
 ## DEFAULT
 
@@ -37,7 +37,7 @@ No achievements can be unlocked on this map. The Achievement Handler will still 
 
 ## SINGLE_ACHIEVEMENT
 
-Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID specified above. This has no effect if achievements are globally disabled.
+Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID (ConfigParam). This has no effect if achievements are globally disabled.
 
 ## NO_SKILLS
 
@@ -71,19 +71,9 @@ Keep in mind that server administrators can still use the `/spectate` command re
 
 By default, handicaps cannot be activated if NO_SKILLS is used. Adding this setting makes an exception to this rule and allows players to activate handicaps, even if the skills has been disabled.
 
-## ALLOW_PVP_SCORE
-
-Due to the friendly fire handicap, players do not earn score when they kill another player. If the map however IS a PvP-based map you will want to use this setting to allow score to be given on player kills. I do not know why would you want SCXPM to be enabled on a PvP map (unless you are using NO_SKILLS), but you do you.
-
 ## NO_ANTIGRAV
 
 The Anti-Gravity Device skill might cause unwanted skips or downright map breakages. If you only want to disable the anti-gravity skill, use this setting to prevent players from jumping too high and do... questionable stuff.
-
-## ENABLE_FF
-
-This enables friendly fire for all players on the map, even if they don't have said handicap active. I hope you only use this on PvP maps.
-
-**HANDLE WITH CARE!** Friendly fire is known to promote griefing! Server admins can set the `mp_friendlyfire` CVar to `-1` to forcefully disable friendly fire if it becomes too problematic.
 
 ## NO_HANDICAPS
 
@@ -108,3 +98,27 @@ Then trigger `toggle_hud` whenever needed to enable/disable SCXPM hud. Alternati
 Normal Sven Co-op's behaviour is to slowly fade excess health and armor back into their respective limits. For example, if you have 150 health, the game will slowly decay it into 100.
 
 Using this setting will allow the "Strength" and "Superior Armor" skills to increase the player's maximum health and armor. This means that your 150 health will stay at 150 instead of going down.
+
+## NO_SAVE
+
+Do not save player data on this map.
+
+Intended for testing maps with SCXPM enabled. This setting will allow players to load their levels, but any XP/Achievement they gain/unlock will not be saved, and won't be carried over once the map ends.
+
+## LIMITED_RESPAWN
+
+Enables a "pseudo-survival" mode where players only have a limited amount of "lives".
+
+The number passed to this setting (ConfigParam) specifies the player's lives, which means how many times they are able to respawn. Once they ran out, respawn is disallowed, and the player is only able to move to observer (if allowed).
+
+If all players run out of lives, the SCXPM will trigger the entity `game_sparksout` to let the map handle a "Game Over".
+
+**WARNING:** Not having a `game_sparksout` entity on the map that handles this will cause players to be permanently stuck if they lose all their lives, until the map is changed via a server plugin or admin.
+
+## SIMULATED_LEVEL
+
+Simulates players being an specific level. Where level is the ConfigParam setting.
+
+By forcing all players to be a certain level, this allows maps to simulate certain scenarios where all players are low level, high level, or anything in between. It helps to balance the map's base difficulty by forcing everyone's levels to be the same.
+
+Simulated levels do not save and players will recover their original level at map end. Achievements are unaffected, they can still be unlocked (and saved) as usual.
