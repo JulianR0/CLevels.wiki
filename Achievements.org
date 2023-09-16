@@ -59,6 +59,9 @@ All achievements have an #ID assigned to it, which you can use to manually unloc
 |TAS-like|52|
 |Unbalanced|53|
 |Last Normalcy|54|
+|Is that it?|55|
+|Made in Quake|56|
+|Tedious luck|57|
 
 ** Adding new achievements
 
