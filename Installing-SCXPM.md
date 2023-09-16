@@ -1,4 +1,4 @@
-To install the SCXPM plugin on your server, first download a clone of this repository clicking [HERE](https://github.com/JulianR0/CLevels/archive/v3.zip).
+To install the SCXPM plugin on your server, first download a clone of this repository clicking [HERE](https://github.com/JulianR0/CLevels/archive/v4.zip).
 
 Copy the files **SCXPM.as** and **SCXPM_AHandler.as** from the **src** folder to **svencoop/scripts/plugins**.
 
@@ -36,7 +36,7 @@ If SCXPM is not running:
 
 # Installing auxiliary SCXPM plugin
 
-This is an *optional* plugin. SCXPM will not be affected in any way if you decide to not use this plugin.
+This is an *optional* plugin. You can still use SCXPM with no drawbacks at all if you cannot/don't want to install this plugin.
 
 The auxiliary plugin removes some entities that could be XP-abused, while also removing score giving from wrench repairing (if medkit points are disabled as well). This is because there's a CVar for medkit points, but none for wrench points.
 
@@ -62,5 +62,5 @@ At the end of the file. Once done, changemap.
 
 **Remember to update hamsandwich's offsets on each SC update!** That means that on SC 5.26 the file **\*MUST\*** be updated or except huge misbehaviour or frequent server crashes.
 
-If SCXPM is already installed, and a SC update has just been released, download the updated ham offsets from [HERE](https://github.com/JulianR0/CLevels/raw/v3/cfg/hamdata.ini).
+If SCXPM is already installed, and a SC update has just been released, download the updated ham offsets from [HERE](https://github.com/JulianR0/CLevels/raw/v4/cfg/hamdata.ini).
 
