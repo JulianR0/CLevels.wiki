@@ -8,9 +8,9 @@ This is intentional, the repository will only contain the plugin itself. If you 
 
 ** Internal SCXPM clocks are out of sync.
 
-AngelScript's DateTime class on Linux is broken. I've reported this bug all the way back on January 2021 but as of May 2026, it still unfixed. Because of this, I had to implement a custom workaround to keep internal clocks working on both Linux and Windows.
+AngelScript's DateTime class on Linux is broken. I've reported this bug all the way back on January 2021 but as of May 2026, it is still unfixed. Because of this, I had to implement a custom workaround to keep internal clocks working on both Linux and Windows.
 
-Unfortunately, this workaround does not know if you are running SCXPM under Linux or Windows, and must be told manually. By default, SCXPM will assume that you are running under Windows, and your local timezone is set to *UTC-3*.
+Unfortunately, this workaround does not know if you are running under Linux or Windows, and must be told manually. By default, SCXPM will assume that you are running under Windows, and your local timezone is set to *UTC-3*.
 
 To adjust this, open the =SCXPM.as= file with an editor of your choice, then go to line *38*. If you are running under Linux, set this variable to *true*. Otherwise, if you are on Windows, keep this line to *false* and move to line *41*, then set the variable to your local timezone.
 
