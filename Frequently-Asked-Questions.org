@@ -1,6 +1,20 @@
-** SCXPM no longer saves data even with write permissions granted
+** SCXPM no longer saves data even with write permissions granted.
 
 It could be possible that SCXPM has maxed out storage capacity. AngelScript has a limitation that restricts how big the storage folder can get. Once this limit is reached, SCXPM can no longer write data, even when write permissions are granted by the operating system. Luckily, said limit can be increased with the =as_file_size_quota= CVar. The default limit is 32, which should be more than enough for most cases. However, if needed, you can increase the CVar on your *server.cfg* until SCXPM stops complaining about it.
+
+** Source code contains references to external sounds not present in the repository.
+
+This is intentional, the repository will only contain the plugin itself. If you wish to make use of level up sounds and the like, you will have to provide the assets yourself.
+
+** Internal SCXPM clocks are out of sync.
+
+AngelScript's DateTime class on Linux is broken. I've reported this bug all the way back on January 2021 but as of May 2026, it still unfixed. Because of this, I had to implement a custom workaround to keep internal clocks working on both Linux and Windows.
+
+Unfortunately, this workaround does not know if you are running SCXPM under Linux or Windows, and must be told manually. By default, SCXPM will assume that you are running under Windows, and your local timezone is set to *UTC-3*.
+
+To adjust this, open the =SCXPM.as= file with an editor of your choice, then go to line *38*. If you are running under Linux, set this variable to *true*. Otherwise, if you are on Windows, keep this line to *false* and move to line *41*, then set the variable to your local timezone.
+
+Once changes are done, reload the plugin with the =as_reloadplugin "SCXPM"= console command. Must be executed from the server console.
 
 ** Skills are way too weak!
 
