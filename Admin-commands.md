@@ -142,6 +142,4 @@ Enables simulation mode for the map.
 
 Simulation mode makes all players "pretend" they are `X` level. Where X is the level parameter. Simulated levels do not save and players will recover their original levels at map end.
 
-Achievements cannot be unlocked nor will be saved on simulation mode.
-
 This command is only available for server owners (Gold admin icon).
