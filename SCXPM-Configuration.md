@@ -81,17 +81,16 @@ The opposite of ALLOW_HANDICAPS. This disables handicaps if skills are ENABLED.
 
 ## HIDE_HUD
 
-The map will start with the SCXPM hud disabled. The map (or a script) must create a `scxpm_hide_hud` entity to enable it again. As a mapper or server operator, you can do this via `trigger_createentity`.
+The map will start with the SCXPM hud disabled. The map (or a script) must create and trigger a `scxpm_hide_hud` entity to enable it again.
 
 Example entity:
 ```
 "origin" "0 0 0"
 "targetname" "toggle_hud"
-"m_iszCrtEntChildClass" "scxpm_hide_hud"
-"classname" "trigger_createentity"
+"classname" "scxpm_hide_hud"
 ```
 
-Then trigger `toggle_hud` whenever needed to enable/disable SCXPM hud. Alternatively, if you have cheat access, the `create scxpm_hide_hud` cheat command will do enough.
+Then trigger `toggle_hud` whenever needed to enable/disable SCXPM hud. Alternatively, if you have cheat access, the `create scxpm_hide_hud` cheat command will also toggle the SCXPM hud on/off.
 
 ## OVERPOWER
 
@@ -111,9 +110,7 @@ Enables a "pseudo-survival" mode where players only have a limited amount of "li
 
 The number passed to this setting (ConfigParam) specifies the player's lives, which means how many times they are able to respawn. Once they ran out, respawn is disallowed, and the player is only able to move to observer (if allowed).
 
-If all players run out of lives, the SCXPM will trigger the entity `game_sparksout` to let the map handle a "Game Over".
-
-**WARNING:** Not having a `game_sparksout` entity on the map that handles this will cause players to be permanently stuck if they lose all their lives, until the map is changed via a server plugin or admin.
+If all players run out of lives, then SCXPM will trigger entities named `game_sparksout` to let the map handle a "Game Over". If this entity does not exist, a `game_end` entity will be created and triggered in the next 10 seconds.
 
 ## SIMULATED_LEVEL
 
@@ -122,3 +119,15 @@ Simulates players being an specific level. Where level is the ConfigParam settin
 By forcing all players to be a certain level, this allows maps to simulate certain scenarios where all players are low level, high level, or anything in between. It helps to balance the map's base difficulty by forcing everyone's levels to be the same.
 
 Simulated levels do not save and players will recover their original level at map end. Achievements are unaffected, they can still be unlocked (and saved) as usual.
+
+## ALLOW_PVP_SCORE
+
+SCXPM does not like PvP and will not allow players to gain score from killing other players.
+
+However on PvP maps, you might need to enable this to let players gain XP from such kills.
+
+## ENABLE_FF
+
+Contradictory to what the name says, this does not enable your usual Friendly Fire. This enables MIRROR Friendly Fire, meaning that any damage a player does to another will have the damage reflected back to its aggresor.
+
+This is a silly way to add some extra difficulty to your maps. Handle with care.
