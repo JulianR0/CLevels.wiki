@@ -1,10 +1,6 @@
 ** SCXPM no longer saves data even with write permissions granted
 
-It could be possible that SCXPM has maxed out storage capacity. AngelScript has a limitation that restricts how big the storage folder can get. Once this limit is reached, SCXPM can no longer write data, even when write permissions are granted by the operating system. Luckily, said limit can be increased with the *as_file_size_quota* CVar. The default limit is 32, which should be more than enough for most cases. However, if needed, you can the CVar on your server.cfg until SCXPM stops complaining about it.
-
-** 0 XP left for next level
-
-This is a rounding error. If you are tempted to change [[https://github.com/JulianR0/CLevels/blob/v4/src/SCXPM.as#L2874][line 2874]] from a *>* to a *>=*, then all you'll get will be a flood of /You reached level X!/ every 0.5 seconds, as it will not properly calculate the next level. Just ignore it, you will level up as soon as you gain a little more XP.
+It could be possible that SCXPM has maxed out storage capacity. AngelScript has a limitation that restricts how big the storage folder can get. Once this limit is reached, SCXPM can no longer write data, even when write permissions are granted by the operating system. Luckily, said limit can be increased with the =as_file_size_quota= CVar. The default limit is 32, which should be more than enough for most cases. However, if needed, you can increase the CVar on your *server.cfg* until SCXPM stops complaining about it.
 
 ** Skills are way too weak!
 
@@ -16,13 +12,13 @@ This SCXPM has been nerfed to prevent it from breaking every map out there, whic
 
 Rule of thumb is to be cautious, as some maps needs such monsters to work properly. However, if it makes no difference whenever such monster is on the map or not, then you have two choices:
 
-If you don't know how to use ripent, consider removing the map from your maplist. Don't let unfaithful players abuse the map for easy XP.
+If you don't know how to use ripent/bspguy, consider removing the map from your maplist. Don't let unfaithful players abuse the map for easy XP.
 
-If you do know how to use ripent you can either remove the monster entity entirely, or set the monster's pev->takedamage to DAMAGE_NO with a trigger_changevalue. The latter is preferred as it will prevent XP whoring while at the same time leaving the map (nearly) unmodified. You can also use an external script, if you are feeling fancy.
+If you do know how to use ripent/bspguy you can either remove the monster entity entirely, or set the monster's =pev->takedamage= to *DAMAGE_NO* with a =trigger_changevalue=. The latter is preferred as it will prevent XP whoring while at the same time leaving the map (nearly) unmodified. You can also use an external script, if you are feeling fancy.
 
 ** I cleared the objectives of an achievement, but I didn't unlock it!
 
-All default achievements contain a "hidden" requirement that players must met to unlock the achievements. The requirement is score-based. This hidden objective has been put in place to prevent players from unlocking the achievement doing "absolutely nothing". I mean, it's an achievement for crying out loud! If you want to unlock it put some effort into it!
+All default achievements contain a "hidden" requirement that players must met to unlock the achievements. The requirement is score-based. This hidden objective has been put in place to prevent players from unlocking the achievement by doing "absolutely nothing". I mean, it's an achievement for crying out loud! If you want to unlock it put some effort into it!
 
 ** Can I create new achievements for my server?
 
@@ -30,51 +26,53 @@ Absolutely, [[https://github.com/JulianR0/CLevels/wiki/Achievements#adding-new-a
 
 ** Can I force handicaps on players?
 
-Sure! With =trigger_changevalue=, you can force one or more handicaps on players. The basic gist of it is to set =$i_force_handicapXX= to =1= to a player. Where XX is the number of the handicap.
+Sure! SCXPM contains an internal =scxpm_force_handicap= entity, which you can use to force one or more handicaps on players. The basic gist of it is to put the entity somewhere on the map, and give it a name (set a targetname). Players that activate this entity (the =!activator= entity is =player=) will have the selected handicaps forced upon them.
 
-The number is how they are shown on the menu, 01 is the first handicap, 02 is the second handicap, and so on. But let me give you a table for your ease:
+The handicaps to enable are set in the entity's spawnflags. Let me give you a table for your ease:
 
-|Handicap|XX|
+|Handicap|Spawnflags|
 |--------+---|
-|Medical Phobia|01|
-|Obsolete Technology|02|
-|Nitrogen Blood|03|
-|Karmic Retribution|04|
-|Realism|05|
-|Big Explosion|06|
-|Limited Equipment|07|
-|Dead Weight|08|
-|Lacking Help|09|
-|Friendly Fire|10|
-|Lost Bullets|11|
-|Weak Restart|12|
-|Dangerous Waters|13|
-|Bleeding View|14|
-|Health Crisis|15|
+|Medical Phobia|1|
+|Obsolete Technology|2|
+|Nitrogen Blood|4|
+|Karmic Retribution|8|
+|Realism|16|
+|Big Explosion|32|
+|Limited Equipment|64|
+|Dead Weight|128|
+|Lacking Help|256|
+|Friendly Fire|512|
+|Lost Bullets|1024|
+|Weak Restart|2048|
+|Dangerous Waters|4096|
+|Bleeding View|8192|
+|Health Crisis|16384|
+
+To activate multiple handicaps, simply combine the spawnflags - ie: A spawnflags value of *3* means that both Medical Phobia and Obsolete Technology will be activated.
 
 A forced handicap, of course, cannot be disabled by the player. Since this is a *forced* handicap, this means that it will have its effect even if the map disables handicaps. You will want to surprise players with this.
 
 ** Can maps or other plugins communicate with SCXPM?
 
-Yes. In the same way forced handicaps are used, use trigger_changevalue and set =ext_*= keyvalues on the player. These keyvalues are:
+Yes. SCXPM will listen for =ext_*= keyvalues on the player. Use =trigger_changevalue= to set them. These keyvalues are:
 
 =$i_ext_xp= Use this to give XP to a player.
 
 =$i_ext_medals= Ditto for medals.
 
-=$i_ext_expamp= XP Multiplier level. 1 is 2x XP, 2 is 3x XP, etc.
+=$i_ext_expamp= XP Multiplier level. Needs to be 2 or greater. 2 is 2x XP, 3 is 3x XP, etc.
 
 =$i_ext_amptime= Multiplier time. Defaults to 60 if unspecified.
 
 =$s_ext_permaincrease= XP Modifier name that will be shown in the menu.
 
-=$s_ext_permastring= XP Modifier description when inspected. Use =!n= to go to the next line.
+=$s_ext_permastring= XP Modifier description when inspected. Use =\n= to go to the next line.
 
-=$i_ext_permavalue= +X% XP Gain. X is the value of this keyvalue. 0 will transform this XP Modifier into an honorific mention.
+=$i_ext_permavalue= +X% XP Gain. X is the value of this keyvalue. Can be negative. 0 will transform this XP Modifier into an honorific mention.
 
 ** I see custom SCXPM entities, how do these work?
 
-There are 2 custom entities worth mentioning that you can add to your maps. These allow you to change a few SCXPM settings on-the-fly.
+There are 5 custom entities worth mentioning that you can add to your maps. These allow you to change a few SCXPM settings on-the-fly.
 
 All entities requires a targetname to spawn. They will self-delete on their own if they have no name.
 
@@ -118,3 +116,42 @@ Examples:
 =5= will disable skills, but enables handicaps.
 
 =6= will enable skills, but disables anti-gravity and handicaps.
+
+*** scxpm_toggle_ff
+
+Toggles Mirror Friendly Fire on or off.
+
+|spawnflags|#|
+|----------+-|
+|Only Once|1|
+|Warn Players|2|
+
+=trigger_after_use= Trigger an entity after this entity was used.
+
+=trigger_after_on= Additional entity to trigger after MFF was ENABLED.
+
+=trigger_after_off= Additional ntity to trigger after MFF was DISABLED.
+
+*** scxpm_hide_hud
+
+Hides or Shows the SCXPM HUD. Supports USE_TYPE.
+
+If this entity has no name, it will automatically trigger, then remove itself.
+
+*** scxpm_simulate_level
+
+Enables simulation mode.
+
+Simulation Mode is an special mode that sets everyones level to X. This level is not saved and the original player level will be restored on map end.
+
+*WARNING:* Once simulation mode is active, it cannot be turned off until map end.
+
+|spawnflags|#|
+|----------+-|
+|Warn Players|1|
+
+=level= Starting level to set to all players.
+
+*** scxpm_force_handicap
+
+See [[https://github.com/JulianR0/CLevels/wiki/Frequently-Asked-Questions#can-i-force-handicaps-on-players][forcing handicaps to players.]]
