@@ -31,14 +31,12 @@ Take medals away from a player.
 
 This will reset the player's special skills.
 
-## .xp_giveamp
-Params: **[Name] [Level] [Duration]**
+## .xp_setmultiplier
+Params: **[Name] [Multiplier] [Duration]**
 
 Gives (or takes) an XP multiplier to a player.
 
-A level and duration of `0` will remove the multiplier.
-
-Level 1 means 2x XP. Level 2 means 3x XP. And so on...
+A multiplier of `1` will remove the multiplier.
 
 A letter must be appended at the end of the duration, that means how long should the multiplier last. Use `m` for minutes, `h` for hours, or `d` for days. Examples:
 
@@ -48,18 +46,20 @@ A letter must be appended at the end of the duration, that means how long should
 
 Full example:
 
-`.xp_giveamp Player 1 5d` Gives a 2x multiplier for 5 days to "Player".
+`.xp_setmultiplier Player 2 5d` Gives a 2x multiplier for 5 days to "Player".
 
-## .xp_givepi
-Params: **[Name] [Value] [Title] [Description]**
+## .xp_givemodifier
+Params: **[Name] [Percent] [Title] [Description]**
 
 Give an XP Modifier to a player.
 
-Value is how much % should XP gain increase for the player. Can be negative for a penalty, or zero for an honorific mention.
+Percent is how much % should XP gain increase for the player. Can be negative for a penalty, or zero for an honorific mention.
 
 Title is the name of the modifier that will be shown on the menu.
 
-Description is the text that will be displayed when inspected on the menu. Use `!n` to go to the next line. **NOTE:** While the description can be as long as you want, the console has a limit of 127 characters. Meaning that any extra letters that you add beyond it will be truncated. If giving XP Modifiers from the console, try to keep the descriptions as short as possible.
+Description is the text that will be displayed when inspected on the menu. Use `\n` to go to the next line.
+
+**NOTE:** While the description can be as long as you want, the console has a limit of 127 characters. Meaning that any extra letters that you add beyond it will be truncated. If giving XP Modifiers from the console, try to keep the descriptions as short as possible.
 
 ## .xp_setadata
 Params: **[Name] [Achievement ID] [Unlock] [Give Reward]**
@@ -99,7 +99,7 @@ Forces a handicap to a player.
 
 Use a Handicap ID to turn on a specific handicap to a player. A forced handicap cannot be turned off by the player once set. A value of `0` will disable all forced handicaps.
 
-A silent value of `1` will turn on the handicap silently, no admin messages will be publicly shown. Use `0` otherwise.
+A silent value of `1` will turn on the handicap silently, no messages will be publicly shown. Use `0` otherwise.
 
 ## .xp_set_xpgain
 Params: **[Value]**
@@ -127,7 +127,7 @@ This command is only available for server owners (Gold admin icon).
 ## .xp_toggle_save
 No params.
 
-Enables or disables player data saving on the map
+Enables or disables player data saving on the map. This also disables achievements.
 
 Players will still be able to load their levels, but whatever gain they get on the map won't be saved.
 
@@ -141,5 +141,7 @@ Enables simulation mode for the map.
 **WARNING:** Once enabled, cannot be turned off until map change.
 
 Simulation mode makes all players "pretend" they are `X` level. Where X is the level parameter. Simulated levels do not save and players will recover their original levels at map end.
+
+Achievements cannot be unlocked nor will be saved on simulation mode.
 
 This command is only available for server owners (Gold admin icon).
