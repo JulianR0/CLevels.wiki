@@ -1,3 +1,8 @@
+*** STUB (not really):
+This section is horribly outdated and only applies to the old v4 SCXPM. It will be updated for v5, eventually...
+
+-----------------------------------------------------------------------
+
 An unmodified copy of this SCXPM contains 55 default achievements.
 
 All achievements have an #ID assigned to it, which you can use to manually unlock (or lock) them.
