@@ -1,4 +1,5 @@
 I am a very barebones wiki.
+
 All information shown here applies only to the latest version of SCXPM (v5 at the time of writing) unless otherwise stated.
 
 Table of contents:
