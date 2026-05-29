@@ -33,11 +33,11 @@ An unmodified copy of this plugin has three time based events: Happy Hours, Runa
 
 ## NO_ACHIEVEMENTS
 
-No achievements can be unlocked on this map. The Achievement Handler will still run (if it is), but it will have no effect on the main plugin. This has no effect if achievements are globally disabled.
+No achievements can be unlocked on this map.
 
 ## SINGLE_ACHIEVEMENT
 
-Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID (ConfigParam). This has no effect if achievements are globally disabled.
+Only THIS achievement can be unlocked on this map. Where THIS is the achievement #ID (ConfigParam).
 
 ## NO_SKILLS
 
